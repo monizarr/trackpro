@@ -58,10 +58,6 @@ class DatabaseSeeder extends Seeder
 
         ProsesProduksi::insert([
             [
-                'nama_proses' => 'Gudang',
-                'deskripsi' => 'Proses penyimpanan bahan baku.',
-            ],
-            [
                 'nama_proses' => 'Potong',
                 'deskripsi' => 'Proses pemotongan bahan baku.',
             ],
@@ -184,7 +180,7 @@ class DatabaseSeeder extends Seeder
                 'tgl_selesai' => null,
                 'status' => 'in_progress',
                 'tipe' => 'in',
-                'jumlah' => 0,
+                'jumlah' => 10,
                 'created_at' => now(),
                 'updated_at' => now(),
             ],

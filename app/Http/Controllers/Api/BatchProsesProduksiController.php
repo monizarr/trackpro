@@ -40,7 +40,7 @@ class BatchProsesProduksiController extends Controller
             return response()->json(['error' => 'Validation failed'], 400);
         }
 
-        if ($data['proses_id'] == 1 && $data['tipe'] == 'out') {
+        if ($data['proses_id'] == 1 && $data['tipe'] == 'in') {
             //mengurangi stok material
             $produkId = $data['produk_id'];
             $materialId = Produk::where('id', $produkId)->first()->material_id;

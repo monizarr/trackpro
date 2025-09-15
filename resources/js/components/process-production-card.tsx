@@ -79,7 +79,7 @@ export default function ProcessProductionCard({ time, data, pekerja }: { time: s
                                     id="waktu"
                                     name="waktu"
                                     type="datetime-local"
-                                    defaultValue={new Date(time).toISOString().slice(0, 16)}
+                                    defaultValue={time}
                                 />
                             </div>
                             <div>
