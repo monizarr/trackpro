@@ -59,8 +59,10 @@ export default function ProductionPage() {
             });
     }, []);
 
-
-    console.log("produksi =>", produksi);
+    // filter pekerja by jabatan
+    const filteredPekerja = (jabatan: number) => {
+        return pekerja.filter((p: any) => p.jabatan == jabatan);
+    }
 
     const handleInputSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -140,6 +142,7 @@ export default function ProductionPage() {
                                                             </DialogHeader>
                                                             <form onSubmit={handleInputSubmit}>
                                                                 <div className="grid grid-cols-2 gap-4 mb-4">
+                                                                    <Input type="hidden" name='proses_id' defaultValue={proses.id} />
                                                                     <div>
                                                                         <Label htmlFor="tipe" className="block text-sm font-medium">
                                                                             Tipe
@@ -165,19 +168,6 @@ export default function ProductionPage() {
                                                                             defaultValue={new Date().toISOString().slice(0, 16)}
                                                                             required
                                                                         />
-                                                                    </div>
-                                                                    <div>
-                                                                        <Label htmlFor="proses_id" className="block text-sm font-medium">
-                                                                            Nama Proses
-                                                                        </Label>
-                                                                        <select
-                                                                            className="w-full border rounded px-3 py-2 text-sm"
-                                                                            id="proses_id"
-                                                                            name="proses_id"
-                                                                            required
-                                                                        >
-                                                                            <option value={proses.id}>{proses.nama_proses} </option>
-                                                                        </select>
                                                                     </div>
                                                                     <div>
                                                                         <Label htmlFor="jumlah" className="block text-sm font-medium">
@@ -206,7 +196,7 @@ export default function ProductionPage() {
                                                                         >
                                                                             <option value="">Pilih</option>
                                                                             {
-                                                                                pekerja.map((p: any) => (
+                                                                                filteredPekerja(proses.id).map((p: any) => (
                                                                                     <option key={p.id} value={p.id}>{p.nama}</option>
                                                                                 ))
                                                                             }
