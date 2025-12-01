@@ -17,7 +17,9 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->integer('role');
+            $table->integer('upah')->default(0);
+            $table->string('wa')->nullable();
+            $table->foreignId('role_id')->default(5)->constrained('roles')->onDelete('set null');
             $table->rememberToken();
             $table->timestamps();
         });

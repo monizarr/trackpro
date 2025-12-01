@@ -20,3 +20,22 @@ export function formatWaktu(tanggal: Date): string {
         timeZone: 'Asia/Jakarta'
     }).format(tanggal);
 }
+
+export function tipePekerja(tipe: number): string {
+    switch (tipe) {
+        case 1:
+            return 'Owner';
+        case 2:
+            return 'Kepala Gudang';
+        case 3:
+            return 'Kepala Produksi';
+        case 4:
+            return 'Pemotong';
+        case 5:
+            return 'Penjahit';
+        case 6:
+            return 'Finishing';
+        default:
+            return 'Tidak Diketahui';
+    }
+}

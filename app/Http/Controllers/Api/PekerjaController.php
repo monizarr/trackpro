@@ -3,24 +3,26 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\PekerjaModel;
+use App\Models\User;
+use App\Models\Role;
 use Illuminate\Http\Request;
 
 class PekerjaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+
+    public function index(Request $request)
     {
-        // get all pekerja
-        $pekerja = PekerjaModel::all();
+        $jabatan = $request->query('jabatan');
+
+        if ($jabatan) {
+            $data = User::where('role_id', $jabatan)->with('role')->get();
+            return response()->json(['data' => $data]);
+        }
+
+        $pekerja = User::with('role')->get();
         return response()->json(['data' => $pekerja]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         //

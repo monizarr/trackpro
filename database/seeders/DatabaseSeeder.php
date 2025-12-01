@@ -18,13 +18,67 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        
+        $this->call(RoleSeeder::class);
+
         // User::factory(10)->create();
 
         // User::factory()->create([
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
-        //     'role' => '3',
+        //     'role_id' => 1,
         // ]);
+
+        User::insert([
+            [
+                'name' => 'Owner',
+                'email' => 'owner@example.com',
+                'role_id' => 1,
+                'password' => bcrypt('password'),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'Kepala Gudang',
+                'email' => 'kepala.gudang@example.com',
+                'role_id' => 2,
+                'password' => bcrypt('password'),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'Kepala Produksi',
+                'email' => 'kepala.produksi@example.com',
+                'role_id' => 3,
+                'password' => bcrypt('password'),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'Pemotong 1',
+                'email' => 'pemotong1@example.com',
+                'role_id' => 4,
+                'password' => bcrypt('password'),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'Penjahit 1',
+                'email' => 'penjahit1@example.com',
+                'role_id' => 5,
+                'password' => bcrypt('password'),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+            [
+                'name' => 'Finishing 1',
+                'email' => 'finishing1@example.com',
+                'role_id' => 6,
+                'password' => bcrypt('password'),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ],
+        ]);
 
         Produk::insert([
             [

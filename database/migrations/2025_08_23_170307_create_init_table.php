@@ -95,6 +95,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
+
         // Seeder
         Artisan::call('db:seed', [
             '--class' => 'DatabaseSeeder',

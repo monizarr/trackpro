@@ -37,3 +37,11 @@ export type Bahan = {
     stok_qty: number;
     satuan: string;
 };
+
+export type Pekerja = {
+    id: number;
+    nama: string;
+    jabatan: number;
+    upah: number;
+    wa: string;
+}

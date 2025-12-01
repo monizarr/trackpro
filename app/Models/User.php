@@ -21,7 +21,16 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',
+        'role_id',
+    ];
+
+    /**
+     * Default attributes values.
+     *
+     * @var array
+     */
+    protected $attributes = [
+        'role_id' => null,
     ];
 
     /**
@@ -45,5 +54,45 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    public function hasRole($roleName)
+    {
+        return $this->role && $this->role->name === $roleName;
+    }
+
+    public function isOwner()
+    {
+        return $this->hasRole('owner');
+    }
+
+    public function isKepalaGudang()
+    {
+        return $this->hasRole('kepala_gudang');
+    }
+
+    public function isKepalaProduksi()
+    {
+        return $this->hasRole('kepala_produksi');
+    }
+
+    public function isPemotong()
+    {
+        return $this->hasRole('pemotong');
+    }
+
+    public function isPenjahit()
+    {
+        return $this->hasRole('penjahit');
+    }
+
+    public function isFinishing()
+    {
+        return $this->hasRole('finishing');
     }
 }
